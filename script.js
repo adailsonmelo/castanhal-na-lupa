@@ -17,14 +17,22 @@
   const menuToggle = $('.menu-toggle');
   const menu = $('#menu-principal');
   if (menuToggle && menu) {
+    function closeMenu(restoreFocus = false) {
+      menu.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) menuToggle.focus();
+    }
+
     menuToggle.addEventListener('click', () => {
       const open = menu.classList.toggle('is-open');
       menuToggle.setAttribute('aria-expanded', String(open));
     });
-    $$('a', menu).forEach((link) => link.addEventListener('click', () => {
-      menu.classList.remove('is-open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    }));
+    $$('a', menu).forEach((link) => link.addEventListener('click', () => closeMenu()));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+        closeMenu(true);
+      }
+    });
   }
 
   /* ---------- Cópia para a área de transferência (com fallback) ---------- */
