@@ -25,7 +25,7 @@
 
   <text x="156" y="92"
         font-family="Manrope, Arial, sans-serif" font-weight="800"
-        font-size="22" letter-spacing="2" fill="#f5f3ed">CASTANHAL <tspan fill="#f4c969">NA LUPA</tspan></text>
+        font-size="22" letter-spacing="2" fill="#f5f3ed">CIDADE <tspan fill="#f4c969">NA LUPA</tspan></text>
   <text x="156" y="116"
         font-family="DM Sans, Arial, sans-serif" font-weight="700"
         font-size="12" letter-spacing="3" fill="#8fa5a4">INFORMAÇÃO PÚBLICA · PARTICIPAÇÃO CIDADÃ</text>
@@ -51,5 +51,5 @@
         font-size="16" fill="#b9c7c5">Reforma da Creche Sara de Souza Araújo · Castanhal/PA</text>
   <text x="1120" y="580" text-anchor="end"
         font-family="Manrope, Arial, sans-serif" font-weight="800"
-        font-size="16" letter-spacing="1" fill="#f5f3ed">castanhalnalupa.com.br</text>
+        font-size="16" letter-spacing="1" fill="#f5f3ed">cidadenalupa.com.br</text>
 </svg>
