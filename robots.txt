@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cidadenalupa.com.br/sitemap.xml
