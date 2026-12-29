@@ -171,7 +171,7 @@ h2 { margin: 0; font: 800 clamp(34px, 4.2vw, 54px)/1.1 var(--font-display); lett
   .nav-links .nav-cta { text-align: center; margin-top: 12px; padding: 12px; border: 0; }
   .hero { min-height: auto; }
   .hero-content { padding-block: 73px 72px; }
-  .hero h1 { font-size: clamp(47px, 13vw, 67px); }
+  .hero h1 { font-size: clamp(40px, 11vw, 67px); overflow-wrap: anywhere; }
   .hero-side-note { display: none; }
   .hero-grid { left: 25%; }
   .hero-actions { align-items: stretch; flex-direction: column; max-width: 310px; }
