@@ -6,7 +6,10 @@ module.exports = {
       staticDistDir: './',
       url: ['http://localhost/'],
       numberOfRuns: 1,
-      chromePath: chromium.executablePath()
+      chromePath: chromium.executablePath(),
+      settings: {
+        chromeFlags: '--no-sandbox'
+      }
     },
     assert: {
       assertions: {

@@ -1,11 +1,12 @@
 # Qualidade técnica — orçamento inicial
 
-Os checks rodam em pull requests e em atualizações da branch `main`. O relatório Lighthouse fica como artefato da execução por sete dias; não é enviado a armazenamento público externo.
+Os checks rodam em pull requests e em atualizações da branch `main`. O relatório Lighthouse fica como artefato da execução por sete dias; não é enviado a armazenamento público externo. A coleta usa `--no-sandbox` somente no runner efêmero do GitHub Actions para contornar a política de sandbox do Chromium nesse ambiente.
 
 ## Links
 
 - O Lychee verifica URLs em HTML, XML, TXT e Markdown.
 - A sessão específica da Licitanet fica fora da checagem automatizada porque é uma página dinâmica da plataforma. Conferir esse endereço manualmente quando revisar fontes e andamento do processo.
+- O exemplo `http://localhost:8000/` do guia local não é um destino publicado. TCM-PA e Planalto também ficam fora do check automático porque responderam com bloqueio de acesso ou falha de conexão no runner; conferir esses portais manualmente ao revisar as fontes.
 - Um link quebrado encontrado pelo check bloqueia a execução até ser corrigido ou justificado na lista de exclusão.
 
 ## Acessibilidade
