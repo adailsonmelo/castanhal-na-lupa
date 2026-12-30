@@ -79,9 +79,11 @@ h2 { margin: 0; font: 800 clamp(34px, 4.2vw, 54px)/1.1 var(--font-display); lett
 .fact-card .fact-label { display: block; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .13em; margin-bottom: 20px; }
 .fact-card strong { display: block; font: 800 clamp(21px, 2.5vw, 31px)/1.13 var(--font-display); letter-spacing: -.045em; }
 .fact-card p { margin: 13px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.data-check { display: block; margin-top: 8px; color: var(--muted); font-size: 10px; line-height: 1.4; }
 .fact-dark { background: var(--ink); color: var(--white); border-color: var(--ink); }
 .fact-dark .fact-label { color: var(--highlight); }
 .fact-dark p { color: #bfcecc; }
+.fact-dark .data-check { color: #bfcecc; }
 .status-callout { margin-top: 18px; display: flex; gap: 13px; align-items: flex-start; padding: 17px 20px; background: #e9ece6; border-radius: 6px; }
 .status-icon { display: grid; place-items: center; flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: var(--white); font: 800 13px var(--font-display); }
 .status-callout p { margin: 0; font-size: 12px; color: #455658; }
@@ -306,6 +308,7 @@ h2 { margin: 0; font: 800 clamp(34px, 4.2vw, 54px)/1.1 var(--font-display); lett
   color: #5b6a6b;
   font-size: 12px;
 }
+.timeline-body .data-check { margin-top: 7px; }
 .timeline-note {
   margin-top: 38px;
   padding: 14px 16px;
