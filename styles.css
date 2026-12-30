@@ -317,6 +317,61 @@ h2 { margin: 0; font: 800 clamp(34px, 4.2vw, 54px)/1.1 var(--font-display); lett
   color: #556264;
   font-size: 11px;
 }
+.manifestations {
+  margin-top: 50px;
+  padding: 28px;
+  border: 1px solid #d8d9d1;
+  background: rgba(255,255,255,.48);
+}
+.manifestations > .section-kicker { margin-bottom: 10px; }
+.manifestations > h3 {
+  margin: 0 0 10px;
+  font: 800 24px/1.15 var(--font-display);
+  letter-spacing: -.04em;
+}
+.manifestations-intro, .manifestations-note {
+  max-width: 760px;
+  color: #5b6a6b;
+  font-size: 12px;
+}
+.manifestation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.manifestation-card {
+  padding: 20px;
+  border: 1px solid #d8d9d1;
+  background: var(--paper);
+}
+.manifestation-type {
+  color: var(--accent-dark);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+.manifestation-card h4 {
+  margin: 9px 0 10px;
+  font: 800 16px/1.25 var(--font-display);
+}
+.manifestation-card p {
+  color: #5b6a6b;
+  font-size: 12px;
+}
+.manifestation-response {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #d8d9d1;
+  color: #354446;
+  font-size: 11px;
+}
+.manifestations-note { margin: 18px 0 0; }
+.manifestations-note a { color: var(--accent-dark); font-weight: 800; }
+@media (max-width: 680px) {
+  .manifestations { padding: 20px; }
+  .manifestation-grid { grid-template-columns: 1fr; }
+}
 .form-note.is-error { color: #ffb39a !important; }
 
 @media (max-width: 680px) {
