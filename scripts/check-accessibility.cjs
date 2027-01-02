@@ -6,7 +6,8 @@ const { AxeBuilder } = require('@axe-core/playwright');
 const pageUrls = [
   { label: 'início', href: pathToFileURL(path.resolve('index.html')).href, hasMenu: true },
   { label: 'lista de contratações', href: pathToFileURL(path.resolve('contratacoes/index.html')).href, hasMenu: false },
-  { label: 'contratação 014/2026', href: pathToFileURL(path.resolve('contratacoes/014-2026/index.html')).href, hasMenu: false }
+  { label: 'contratação 014/2026', href: pathToFileURL(path.resolve('contratacoes/014-2026/index.html')).href, hasMenu: false },
+  { label: 'obras em apuração', href: pathToFileURL(path.resolve('obras/index.html')).href, hasMenu: false }
 ];
 const viewports = [320, 360, 390, 430, 768, 1440];
 const failures = [];

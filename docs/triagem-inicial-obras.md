@@ -15,7 +15,7 @@ O candidato inicial é a **Construção de Feira Permanente — Mercado de Peixe
 
 ## Decisão desta triagem
 
-Ainda não criar um registro `work` nem publicar um status físico para este candidato. A documentação consultada sustenta a existência da licitação e sua homologação, mas não resolve as divergências sobre o número do processo e a notícia da ordem de serviço. Também não foi possível conferir o registro de execução no GEO-OBRAS.
+Ainda não criar um registro `work` nem publicar um status físico para este candidato. A documentação consultada sustenta a existência da licitação e sua homologação, mas não resolve as divergências sobre o número do processo e a notícia da ordem de serviço. Também não foi possível conferir o registro de execução no GEO-OBRAS. A rota `/obras/` pode ser exibida como **Em apuração**, resumindo as fontes consultadas e explicitando que o andamento físico segue sem confirmação.
 
 O esquema permite registrar `physical_status: unknown`, mas esse valor não deve substituir a busca de evidência disponível. Antes de uma página pública, conferir:
 

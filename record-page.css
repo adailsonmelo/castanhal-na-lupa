@@ -60,11 +60,21 @@ a { color: inherit; }
 .procurement-facts dd { margin: 3px 0 0; font-size: 12px; font-weight: 800; overflow-wrap: anywhere; }
 .procurement-card .procurement-card-foot { padding-top: 12px; border-top: 1px solid #e3e2dc; color: #4f5c5e; font-size: 10px; }
 .procurement-card-foot a { color: #7a341e; font-weight: 800; text-underline-offset: 3px; }
+.work-review-card { padding: clamp(18px, 4vw, 26px); border: 1px solid #deded7; border-radius: 8px; background: #fff; }
+.work-review-card > p { margin: 0; color: #39494b; font-size: 14px; }
+.work-review-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
+.work-review-facts div { padding: 14px; border-radius: 5px; background: #f5f3ed; }
+.work-review-facts dt { color: #4f5c5e; font-size: 10px; font-weight: 700; }
+.work-review-facts dd { margin: 4px 0 0; font-size: 13px; font-weight: 800; overflow-wrap: anywhere; }
+.work-review-card h3 { margin: 24px 0 8px; font: 800 17px/1.25 Manrope, Arial, sans-serif; }
+.work-review-sources { margin: 0; padding-left: 20px; }
+.work-review-sources li + li { margin-top: 8px; }
+.work-review-sources a { color: #7a341e; font-size: 12px; font-weight: 700; text-underline-offset: 3px; overflow-wrap: anywhere; }
 @media (max-width: 600px) {
   .record-header { align-items: flex-start; padding: 12px 18px; }
   .record-back { max-width: 110px; text-align: right; }
   .record-main { width: min(100% - 28px, 900px); padding-top: 20px; }
-  .record-facts, .record-sources, .procurement-facts { grid-template-columns: 1fr; }
+  .record-facts, .record-sources, .procurement-facts, .work-review-facts { grid-template-columns: 1fr; }
   .record-event { grid-template-columns: 1fr; gap: 6px; }
   .record-footer { flex-direction: column; padding-inline: 18px; }
 }
