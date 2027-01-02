@@ -46,11 +46,25 @@ a { color: inherit; }
 .record-updated { margin-top: 38px; color: #4f5c5e; font-size: 11px; }
 .record-footer { display: flex; justify-content: space-between; gap: 15px; padding: 20px max(24px, calc((100% - 900px)/2)); background: #172629; color: #fff; font-size: 11px; }
 .record-footer a { color: #f4c969; font-weight: 800; }
+.procurement-list { display: grid; gap: 14px; margin-top: 18px; }
+.procurement-card { padding: clamp(18px, 4vw, 26px); border: 1px solid #deded7; border-radius: 8px; background: #fff; }
+.procurement-card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; }
+.procurement-type { color: #6c492b; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+.procurement-status { padding: 5px 9px; border-radius: 999px; background: #e7edef; color: #25494e; font-size: 11px; font-weight: 800; }
+.procurement-card h2 { margin: 15px 0 7px; font: 800 clamp(20px, 3vw, 27px)/1.2 Manrope, Arial, sans-serif; letter-spacing: -.025em; }
+.procurement-card h2 a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.procurement-card > p { margin: 0; color: #39494b; font-size: 13px; }
+.procurement-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0 12px; }
+.procurement-facts div { padding: 12px; border-radius: 5px; background: #f5f3ed; }
+.procurement-facts dt { color: #4f5c5e; font-size: 10px; font-weight: 700; }
+.procurement-facts dd { margin: 3px 0 0; font-size: 12px; font-weight: 800; overflow-wrap: anywhere; }
+.procurement-card .procurement-card-foot { padding-top: 12px; border-top: 1px solid #e3e2dc; color: #4f5c5e; font-size: 10px; }
+.procurement-card-foot a { color: #7a341e; font-weight: 800; text-underline-offset: 3px; }
 @media (max-width: 600px) {
   .record-header { align-items: flex-start; padding: 12px 18px; }
   .record-back { max-width: 110px; text-align: right; }
   .record-main { width: min(100% - 28px, 900px); padding-top: 20px; }
-  .record-facts, .record-sources { grid-template-columns: 1fr; }
+  .record-facts, .record-sources, .procurement-facts { grid-template-columns: 1fr; }
   .record-event { grid-template-columns: 1fr; gap: 6px; }
   .record-footer { flex-direction: column; padding-inline: 18px; }
 }

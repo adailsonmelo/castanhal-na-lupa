@@ -6,8 +6,8 @@
     "check:lighthouse": "lhci collect --config=./lighthouserc.cjs && lhci assert --config=./lighthouserc.cjs",
     "check:schema": "node scripts/check-schema.cjs",
     "check:pncp": "node scripts/check-pncp.cjs",
-    "check:generated": "node scripts/render-procurement-page.cjs --check",
-    "build:records": "node scripts/render-procurement-page.cjs",
+    "check:generated": "node scripts/render-procurement-page.cjs --check && node scripts/render-procurement-index.cjs --check",
+    "build:records": "node scripts/render-procurement-page.cjs && node scripts/render-procurement-index.cjs",
     "check:quality": "npm run check:accessibility && npm run check:lighthouse && npm run check:schema && npm run check:generated"
   },
   "devDependencies": {

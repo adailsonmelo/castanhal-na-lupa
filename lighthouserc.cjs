@@ -4,7 +4,7 @@ module.exports = {
   ci: {
     collect: {
       staticDistDir: './',
-      url: ['http://localhost/', 'http://localhost/contratacoes/014-2026/'],
+      url: ['http://localhost/', 'http://localhost/contratacoes/', 'http://localhost/contratacoes/014-2026/'],
       numberOfRuns: 1,
       chromePath: chromium.executablePath(),
       settings: {

@@ -86,4 +86,4 @@ Notícia, rede social ou comentário podem ajudar a localizar um documento, mas 
 2. Gerar páginas estáticas acessíveis a partir dos registros, preservando links canônicos e histórico público.
 3. Adicionar importação automatizada somente para fontes com interface pública estável; toda atualização continua ligada à fonte e sujeita à revisão humana.
 
-O primeiro registro-piloto está em [`data/records/procurement-014-2026.json`](../data/records/procurement-014-2026.json), montado a partir do PNCP e validado pelo schema. A ficha estática em `/contratacoes/014-2026/` é gerada a partir desse registro. Os demais tipos continuam sem carga; cada conjunto será adicionado depois de selecionar e conferir suas fontes oficiais.
+O primeiro registro-piloto está em [`data/records/procurement-014-2026.json`](../data/records/procurement-014-2026.json), montado a partir do PNCP e validado pelo schema. A lista `/contratacoes/` e a ficha `/contratacoes/014-2026/` são geradas dos registros de contratação. Os demais tipos continuam sem carga; cada conjunto será adicionado depois de selecionar e conferir suas fontes oficiais.
