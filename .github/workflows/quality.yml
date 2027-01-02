@@ -19,7 +19,7 @@ jobs:
         with:
           # As rotas novas ainda não estão publicadas durante o PR; no push para main, confira as URLs públicas.
           args: >-
-            --verbose --no-progress --max-retries 2 --timeout 20
+            --verbose --no-progress --max-retries 5 --timeout 30
             ${{ github.event_name == 'pull_request' && '--exclude "^https://cidadenalupa\.com\.br/contratacoes/"' || '' }}
             './**/*.html' './**/*.txt' './**/*.xml' './**/*.md'
 
