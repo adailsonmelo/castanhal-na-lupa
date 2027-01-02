@@ -17,7 +17,11 @@ jobs:
       - name: Verificar links publicados
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress --max-retries 2 --timeout 20 './**/*.html' './**/*.txt' './**/*.xml' './**/*.md'
+          # A ficha nova ainda não está publicada durante o PR; no push para main, confira a URL pública.
+          args: >-
+            --verbose --no-progress --max-retries 2 --timeout 20
+            ${{ github.event_name == 'pull_request' && '--exclude "^https://cidadenalupa\.com\.br/contratacoes/014-2026/$"' || '' }}
+            './**/*.html' './**/*.txt' './**/*.xml' './**/*.md'
 
   browser-quality:
     name: axe e Lighthouse
