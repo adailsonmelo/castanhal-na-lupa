@@ -86,4 +86,4 @@ Notícia, rede social ou comentário podem ajudar a localizar um documento, mas 
 2. Gerar páginas estáticas acessíveis a partir dos registros, preservando links canônicos e histórico público.
 3. Adicionar importação automatizada somente para fontes com interface pública estável; toda atualização continua ligada à fonte e sujeita à revisão humana.
 
-Não incluí amostras com nomes, valores ou situações de Castanhal nesta etapa. A primeira carga deve ser montada depois de selecionar e conferir os registros oficiais de cada área.
+O primeiro registro-piloto está em [`data/records/procurement-014-2026.json`](../data/records/procurement-014-2026.json), montado a partir do PNCP e validado pelo schema. Ele prova o formato de uma contratação, mas ainda não alimenta uma página pública. Os demais tipos continuam sem carga; cada conjunto será adicionado depois de selecionar e conferir suas fontes oficiais.

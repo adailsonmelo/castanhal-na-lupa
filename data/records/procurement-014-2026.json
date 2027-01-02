@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "id": "contratacao-014-2026",
+  "record_type": "procurement",
+  "title": "Concorrência Eletrônica 014/2026 — reforma da Creche Sara de Souza Araújo",
+  "municipality": "Castanhal-PA",
+  "status": {
+    "label": "Divulgada no PNCP",
+    "code": "divulgada-no-pncp",
+    "as_of": "2027-01-02",
+    "source_refs": ["pncp-api-014-2026"],
+    "explanation": "Na consulta de 02/01/2027, a API informa a contratação divulgada no PNCP e não registra resultado. Isso não confirma etapas posteriores fora do escopo do retorno consultado."
+  },
+  "sources": [
+    {
+      "ref": "pncp-api-014-2026",
+      "publisher": "Portal Nacional de Contratações Públicas (PNCP)",
+      "title": "API de Consulta da Contratação 014/2026",
+      "url": "https://pncp.gov.br/api/consulta/v1/orgaos/29505936000156/compras/2026/38",
+      "document_id": "29505936000156-1-000038/2026",
+      "published_at": "2026-11-17",
+      "accessed_at": "2027-01-02",
+      "kind": "official_record",
+      "note": "Consulta pública em JSON; datas de atualização e prazo preservadas no horário informado pelo PNCP."
+    },
+    {
+      "ref": "pncp-record-014-2026",
+      "publisher": "Portal Nacional de Contratações Públicas (PNCP)",
+      "title": "Registro oficial do edital 014/2026",
+      "url": "https://pncp.gov.br/app/editais/29505936000156/2026/38",
+      "document_id": "29505936000156-1-000038/2026",
+      "published_at": "2026-11-17",
+      "accessed_at": "2027-01-02",
+      "kind": "official_record"
+    }
+  ],
+  "history": [
+    {
+      "event_id": "pncp-publicado-2026-11-17",
+      "event_date": "2026-11-17",
+      "recorded_at": "2027-01-02T14:25:43Z",
+      "event_type": "published",
+      "summary": "O PNCP registra a publicação da contratação em 17/11/2026.",
+      "claim_type": "official_fact",
+      "source_refs": ["pncp-api-014-2026", "pncp-record-014-2026"]
+    },
+    {
+      "event_id": "pncp-prazo-propostas-2026-12-23",
+      "event_date": "2026-12-23",
+      "recorded_at": "2027-01-02T14:25:43Z",
+      "event_type": "other",
+      "summary": "A resposta atual da API registra o encerramento do recebimento de propostas em 23/12/2026 às 9h, horário de Brasília conforme o registro do edital.",
+      "claim_type": "official_fact",
+      "source_refs": ["pncp-api-014-2026", "pncp-record-014-2026"]
+    },
+    {
+      "event_id": "pncp-consulta-2027-01-02",
+      "event_date": "2027-01-02",
+      "recorded_at": "2027-01-02T14:25:43Z",
+      "event_type": "other",
+      "summary": "Consulta da API: situação “Divulgada no PNCP”; existeResultado=false; valor homologado não informado. Nenhum desses campos confirma contratação.",
+      "claim_type": "official_fact",
+      "source_refs": ["pncp-api-014-2026"]
+    }
+  ],
+  "updated_at": "2027-01-02T14:25:43Z",
+  "data": {
+    "process_number": "0203004/2026",
+    "pncp_id": "29505936000156-1-000038/2026",
+    "procedure": "Concorrência Eletrônica",
+    "estimated_value": {
+      "amount": 700735.64,
+      "currency": "BRL",
+      "as_of": "2027-01-02",
+      "source_refs": ["pncp-api-014-2026"]
+    },
+    "proposal_deadline": "2026-12-23T09:00:00-03:00",
+    "object_summary": "Reforma da Creche Sara de Souza Araújo, no município de Castanhal/PA."
+  }
+}
