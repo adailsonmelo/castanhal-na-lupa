@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "records": [
+    {
+      "id": "castanhal-014-2026",
+      "cnpj": "29505936000156",
+      "year": 2026,
+      "sequence": 38,
+      "control_number": "29505936000156-1-000038/2026",
+      "official_record_url": "https://pncp.gov.br/app/editais/29505936000156/2026/38",
+      "baseline_verified_at": "2027-01-02",
+      "baseline": {
+        "process_number": "0203004/2026",
+        "procurement_number": "014",
+        "status_label": "Divulgada no PNCP",
+        "proposal_deadline_local": "2026-12-23T09:00:00",
+        "estimated_value_brl": 700735.64,
+        "homologated_value_brl": null,
+        "result_exists": false,
+        "pncp_updated_at_local": "2026-12-03T14:49:52",
+        "pncp_updated_at_global_local": "2026-12-03T14:50:05"
+      }
+    }
+  ]
+}
