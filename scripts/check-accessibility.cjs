@@ -3,7 +3,10 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 const { AxeBuilder } = require('@axe-core/playwright');
 
-const pageUrl = pathToFileURL(path.resolve('index.html')).href;
+const pageUrls = [
+  { label: 'início', href: pathToFileURL(path.resolve('index.html')).href, hasMenu: true },
+  { label: 'contratação 014/2026', href: pathToFileURL(path.resolve('contratacoes/014-2026/index.html')).href, hasMenu: false }
+];
 const viewports = [320, 360, 390, 430, 768, 1440];
 const failures = [];
 
@@ -26,14 +29,16 @@ async function audit(page, label) {
   try {
     const context = await browser.newContext();
     const page = await context.newPage();
-    for (const width of viewports) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(pageUrl, { waitUntil: 'domcontentloaded' });
-      await audit(page, `${width}px, menu fechado`);
+    for (const target of pageUrls) {
+      for (const width of viewports) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(target.href, { waitUntil: 'domcontentloaded' });
+        await audit(page, `${target.label}, ${width}px`);
 
-      if (width <= 680) {
-        await page.locator('.menu-toggle').click();
-        await audit(page, `${width}px, menu aberto`);
+        if (target.hasMenu && width <= 680) {
+          await page.locator('.menu-toggle').click();
+          await audit(page, `${target.label}, ${width}px, menu aberto`);
+        }
       }
     }
   } finally {
@@ -45,6 +50,6 @@ async function audit(page, label) {
     console.error(failures.join('\n'));
     process.exitCode = 1;
   } else {
-    console.log(`axe: nenhum problema encontrado em ${viewports.length} larguras e nos estados de menu testados.`);
+    console.log(`axe: nenhuma violação nas ${pageUrls.length} páginas e ${viewports.length} larguras, incluindo estados do menu.`);
   }
 })();
