@@ -8,6 +8,8 @@ ARQUIVOS
 - package.json ...... ferramentas locais de qualidade (axe e Lighthouse CI)
 - .github/workflows/quality.yml ... checagens de links, acessibilidade e desempenho nos PRs
 - docs/quality-budget.md .......... limites de peso e política de fontes
+- docs/modelo-plataforma-transparencia.md ... modelo e mapa das páginas públicas
+- schemas/public-record.schema.json ......... esquema dos registros públicos
 - favicon.svg ....... ícone da aba ("CL")
 - og-image.svg ...... fonte do cartão de compartilhamento (1200×630)
 - og-image.png ...... cartão usado no og:image (gerar a partir do SVG)

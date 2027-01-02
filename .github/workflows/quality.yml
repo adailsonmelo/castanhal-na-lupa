@@ -35,6 +35,8 @@ jobs:
         run: npm run check:accessibility
       - name: Medir Lighthouse e aplicar orçamentos
         run: npm run check:lighthouse
+      - name: Validar o esquema dos registros
+        run: npm run check:schema
       - name: Guardar relatórios Lighthouse
         if: always()
         uses: actions/upload-artifact@v4

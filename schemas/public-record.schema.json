@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cidadenalupa.com.br/schemas/public-record.schema.json",
+  "title": "Registro público — Cidade na Lupa",
+  "description": "Envelope comum e campos mínimos de proveniência para dados públicos municipais.",
+  "oneOf": [
+    { "$ref": "#/$defs/procurement" },
+    { "$ref": "#/$defs/contract" },
+    { "$ref": "#/$defs/work" },
+    { "$ref": "#/$defs/representative" },
+    { "$ref": "#/$defs/chamberActivity" },
+    { "$ref": "#/$defs/budget" }
+  ],
+  "$defs": {
+    "sourceRef": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._:-]{1,79}$"
+    },
+    "eventRef": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._:-]{1,79}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "publisher", "title", "url", "accessed_at", "kind"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/sourceRef" },
+        "publisher": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "document_id": { "type": "string" },
+        "published_at": { "type": "string", "format": "date" },
+        "accessed_at": { "type": "string", "format": "date" },
+        "kind": {
+          "enum": ["official_record", "official_document", "official_session", "official_response"]
+        },
+        "note": { "type": "string", "maxLength": 500 }
+      }
+    },
+    "historyEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "event_date", "recorded_at", "event_type", "summary", "claim_type", "source_refs"],
+      "properties": {
+        "event_id": { "$ref": "#/$defs/eventRef" },
+        "event_date": { "type": "string", "format": "date" },
+        "recorded_at": { "type": "string", "format": "date-time" },
+        "event_type": {
+          "enum": ["published", "deadline_changed", "status_changed", "document_added", "decision", "contract_signed", "execution_update", "correction", "other"]
+        },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "claim_type": { "enum": ["official_fact", "submitted_claim", "editorial_note"] },
+        "source_refs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sourceRef" },
+          "uniqueItems": true
+        },
+        "supersedes": { "$ref": "#/$defs/eventRef" }
+      }
+    },
+    "money": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount", "currency", "as_of", "source_refs"],
+      "properties": {
+        "amount": { "type": "number", "minimum": 0 },
+        "currency": { "const": "BRL" },
+        "as_of": { "type": "string", "format": "date" },
+        "source_refs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sourceRef" },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "envelope": {
+      "type": "object",
+      "required": ["schema_version", "id", "record_type", "title", "municipality", "status", "sources", "history", "updated_at", "data"],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,99}$" },
+        "record_type": { "type": "string" },
+        "title": { "type": "string", "minLength": 1 },
+        "municipality": { "const": "Castanhal-PA" },
+        "status": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "as_of", "source_refs"],
+          "properties": {
+            "label": { "type": "string", "minLength": 1 },
+            "code": { "type": "string" },
+            "as_of": { "type": "string", "format": "date" },
+            "source_refs": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/sourceRef" },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "explanation": { "type": "string", "maxLength": 500 }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/source" },
+          "minItems": 1
+        },
+        "history": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/historyEvent" }
+        },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "data": { "type": "object" }
+      }
+    },
+    "procurement": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": { "const": "procurement" },
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["process_number", "procedure"],
+              "properties": {
+                "process_number": { "type": "string" },
+                "pncp_id": { "type": "string" },
+                "procedure": { "type": "string" },
+                "criterion": { "type": "string" },
+                "estimated_value": { "$ref": "#/$defs/money" },
+                "proposal_deadline": { "type": "string", "format": "date-time" },
+                "object_summary": { "type": "string", "maxLength": 1000 }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "contract": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": { "const": "contract" },
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["procurement_id", "contract_number"],
+              "properties": {
+                "procurement_id": { "type": "string" },
+                "contract_number": { "type": "string" },
+                "contractor_name": { "type": "string" },
+                "signed_at": { "type": "string", "format": "date" },
+                "value": { "$ref": "#/$defs/money" },
+                "term_start": { "type": "string", "format": "date" },
+                "term_end": { "type": "string", "format": "date" }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "work": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": { "const": "work" },
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["contract_id", "physical_status"],
+              "properties": {
+                "contract_id": { "type": "string" },
+                "location_public": { "type": "string" },
+                "physical_status": { "enum": ["not_started", "in_progress", "suspended", "completed", "unknown"] },
+                "planned_start": { "type": "string", "format": "date" },
+                "planned_end": { "type": "string", "format": "date" },
+                "progress_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+                "progress_as_of": { "type": "string", "format": "date" },
+                "progress_source_refs": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" }, "uniqueItems": true }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "representative": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": { "const": "representative" },
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["public_name", "office", "term_start", "term_end"],
+              "properties": {
+                "public_name": { "type": "string" },
+                "office": { "enum": ["mayor", "deputy_mayor", "council_member"] },
+                "term_start": { "type": "string", "format": "date" },
+                "term_end": { "type": "string", "format": "date" },
+                "official_profile_url": { "type": "string", "format": "uri" },
+                "party": { "type": "string", "description": "Optional; only include if an official source identifies it and it serves the public record." }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "chamberActivity": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": { "const": "chamber_activity" },
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["activity_kind", "activity_date"],
+              "properties": {
+                "activity_kind": { "enum": ["session", "bill", "vote", "attendance", "committee", "resolution", "other"] },
+                "activity_date": { "type": "string", "format": "date" },
+                "official_identifier": { "type": "string" },
+                "representative_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+                "outcome": { "type": "string" }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "budget": {
+      "allOf": [
+        { "$ref": "#/$defs/envelope" },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": { "const": "budget" },
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["fiscal_year", "budget_unit", "category"],
+              "properties": {
+                "fiscal_year": { "type": "integer", "minimum": 1900, "maximum": 2200 },
+                "budget_unit": { "type": "string" },
+                "category": { "type": "string" },
+                "planned": { "$ref": "#/$defs/money" },
+                "committed": { "$ref": "#/$defs/money" },
+                "liquidated": { "$ref": "#/$defs/money" },
+                "paid": { "$ref": "#/$defs/money" }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
