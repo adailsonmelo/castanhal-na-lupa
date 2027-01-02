@@ -5,6 +5,9 @@ ARQUIVOS
 - index.html ........ conteúdo e estrutura da página
 - styles.css ........ identidade visual e layout responsivo
 - script.js ......... menu mobile, compartilhar, copiar link e copiar perguntas
+- package.json ...... ferramentas locais de qualidade (axe e Lighthouse CI)
+- .github/workflows/quality.yml ... checagens de links, acessibilidade e desempenho nos PRs
+- docs/quality-budget.md .......... limites de peso e política de fontes
 - favicon.svg ....... ícone da aba ("CL")
 - og-image.svg ...... fonte do cartão de compartilhamento (1200×630)
 - og-image.png ...... cartão usado no og:image (gerar a partir do SVG)
@@ -20,6 +23,13 @@ COMO VISUALIZAR LOCALMENTE
 3. Para testar com servidor local:
    python3 -m http.server 8000
    e abra http://localhost:8000
+
+CHECAGENS DE QUALIDADE
+1. Instale as dependências: npm ci
+2. Instale o Chromium para Playwright: npx playwright install chromium
+3. Rode acessibilidade e Lighthouse: npm run check:quality
+Os detalhes dos limites e a política de fontes estão em
+docs/quality-budget.md. O CI também verifica links no conteúdo.
 
 COMO PUBLICAR (GITHUB PAGES)
 1. Crie um repositório público e suba os arquivos na raiz.

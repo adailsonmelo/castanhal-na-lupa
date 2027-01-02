@@ -1,0 +1,14 @@
+{
+  "name": "cidade-na-lupa-quality",
+  "private": true,
+  "scripts": {
+    "check:accessibility": "node scripts/check-accessibility.cjs",
+    "check:lighthouse": "lhci collect --config=./lighthouserc.cjs && lhci assert --config=./lighthouserc.cjs",
+    "check:quality": "npm run check:accessibility && npm run check:lighthouse"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.18.0",
+    "playwright": "1.66.1"
+  }
+}
