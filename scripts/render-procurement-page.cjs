@@ -78,7 +78,7 @@ const html = `<!doctype html>
   </header>
   <main id="conteudo" class="record-main">
     <nav class="record-breadcrumb" aria-label="Você está em">
-      <a href="../../index.html">Início</a><span aria-hidden="true">/</span><span>Contratações</span><span aria-hidden="true">/</span><span aria-current="page">014/2026</span>
+      <a href="../../index.html">Início</a><span aria-hidden="true">/</span><a href="../">Contratações</a><span aria-hidden="true">/</span><span aria-current="page">014/2026</span>
     </nav>
     <section class="record-hero" aria-labelledby="record-title">
       <p class="record-kicker">CONTRATAÇÃO · CASTANHAL/PA</p>

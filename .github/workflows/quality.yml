@@ -17,10 +17,10 @@ jobs:
       - name: Verificar links publicados
         uses: lycheeverse/lychee-action@v2
         with:
-          # A ficha nova ainda não está publicada durante o PR; no push para main, confira a URL pública.
+          # As rotas novas ainda não estão publicadas durante o PR; no push para main, confira as URLs públicas.
           args: >-
             --verbose --no-progress --max-retries 2 --timeout 20
-            ${{ github.event_name == 'pull_request' && '--exclude "^https://cidadenalupa\.com\.br/contratacoes/014-2026/$"' || '' }}
+            ${{ github.event_name == 'pull_request' && '--exclude "^https://cidadenalupa\.com\.br/contratacoes/"' || '' }}
             './**/*.html' './**/*.txt' './**/*.xml' './**/*.md'
 
   browser-quality:
